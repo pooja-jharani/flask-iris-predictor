@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}History - Iris Predictor{% endblock %}
+{% block content %}
+<h1>Prediction history</h1>
+{% if rows %}
+  <table>
+    <tr><th>Time</th><th>Sepal L</th><th>Sepal W</th><th>Petal L</th><th>Petal W</th><th>Species</th><th>Conf.</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.created_at }}</td><td>{{ r.sepal_length }}</td><td>{{ r.sepal_width }}</td>
+        <td>{{ r.petal_length }}</td><td>{{ r.petal_width }}</td>
+        <td>{{ r.species|capitalize }}</td><td>{{ r.confidence }}%</td></tr>
+    {% endfor %}
+  </table>
+  <form method="post" action="{{ url_for('clear_history') }}">
+    <button type="submit" class="danger">Clear history</button>
+  </form>
+{% else %}
+  <p class="muted">No predictions yet. <a href="{{ url_for('index') }}">Make one</a>.</p>
+{% endif %}
+{% endblock %}

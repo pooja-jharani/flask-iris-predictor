@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+nav { display: flex; gap: 16px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #ddd; }
+nav .brand { font-weight: 700; margin-right: 12px; color: #222; }
+a { color: #2457c5; text-decoration: none; }
+main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+.muted { color: #777; }
+.card { background: #fff; padding: 16px 20px; border-radius: 8px; border: 1px solid #e2e2e2; margin: 16px 0; }
+label { display: block; margin-bottom: 12px; }
+input { width: 100%; padding: 8px; margin-top: 4px; }
+button { background: #2457c5; color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; font: inherit; }
+button.danger { background: #c0392b; }
+.error { background: #fde2df; color: #a8281c; padding: 10px 14px; border-radius: 6px; }
+.result h2 { margin: 0; }
+.row { display: grid; grid-template-columns: 90px 1fr 56px; gap: 10px; align-items: center; margin-top: 8px; }
+.bar { height: 10px; background: #e2e2e2; border-radius: 5px; overflow: hidden; }
+.bar div { height: 100%; background: #2e9e5b; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 16px; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #e2e2e2; text-align: left; }
+pre { overflow-x: auto; background: #f0f1f3; padding: 10px; border-radius: 6px; font-size: 13px; }

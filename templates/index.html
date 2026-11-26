@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Which iris is it?</h1>
+<p class="muted">Enter the flower's measurements. A Random Forest model
+{% if accuracy %}(test accuracy {{ (accuracy * 100)|round(1) }}%){% endif %} predicts the species.</p>
+
+<form method="post" class="card">
+  {% for key, label in features.items() %}
+    <label>{{ label }}
+      <input type="number" step="0.1" min="0.1" max="10" name="{{ key }}"
+             value="{{ form.get(key, '') }}" required>
+    </label>
+  {% endfor %}
+  <button type="submit">Predict</button>
+</form>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if result %}
+<div class="card result">
+  <h2>{{ result.species|capitalize }}</h2>
+  <p class="muted">Confidence: {{ result.confidence }}%</p>
+  {% for name, p in result.probabilities.items() %}
+    <div class="row"><span>{{ name|capitalize }}</span>
+      <div class="bar"><div style="width: {{ p }}%"></div></div>
+      <span>{{ p }}%</span></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<details class="card">
+  <summary>Use the JSON API</summary>
+  <pre>curl -X POST http://127.0.0.1:5000/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"sepal_length":5.1,"sepal_width":3.5,"petal_length":1.4,"petal_width":0.2}'</pre>
+</details>
+{% endblock %}
